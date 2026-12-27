@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Feed</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  padding: 15px;
+}
+.post {
+  background: #25344a;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 12px;
+}
+button {
+  background: #00aaff;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 7px;
+}
+input {
+  padding: 10px;
+  width: 90%;
+  border-radius: 7px;
+  border: none;
+}
+</style>
+</head>
+<body>
+
+<h1>Social Feed</h1>
+
+<div class="post">
+<h3>Welcome User</h3>
+<p>Welcome to our social media community!</p>
+
+<button onclick="likePost()">Like <span id="likes">0</span></button>
+
+<h4>Comments</h4>
+<input id="comment" placeholder="Write a comment">
+<button onclick="addComment()">Send</button>
+<div id="comments"></div>
+</div>
+
+<script>
+let likes = 0;
+
+function likePost() {
+likes++;
+document.getElementById("likes").innerText = likes;
+}
+
+function addComment() {
+let value = document.getElementById("comment").value;
+if (!value.trim()) return;
+let p = document.createElement("p");
+p.textContent = value;
+document.getElementById("comments").appendChild(p);
+document.getElementById("comment").value = "";
+}
+</script>
+
+</body>
+</html>
