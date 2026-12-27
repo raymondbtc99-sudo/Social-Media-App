@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Media App</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: #00d9ff; }
+textarea {
+  width: 95%;
+  height: 80px;
+  border-radius: 10px;
+  padding: 10px;
+}
+button {
+  background: #00aaff;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+}
+.post {
+  background: #25344a;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Social Media App</h1>
+<p>Connect with everyone.</p>
+
+<textarea id="message" placeholder="What's on your mind?"></textarea>
+<br><br>
+<button onclick="postMessage()">Post</button>
+
+<div id="posts"></div>
+
+<script>
+function postMessage() {
+  let message = document.getElementById("message").value;
+  if (!message.trim()) return;
+
+  let post = document.createElement("div");
+  post.className = "post";
+  post.textContent = message;
+
+  document.getElementById("posts").prepend(post);
+  document.getElementById("message").value = "";
+}
+</script>
+
+</body>
+</html>
