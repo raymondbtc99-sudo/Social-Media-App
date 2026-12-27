@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messages</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  padding: 20px;
+}
+input {
+  width: 90%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+}
+button {
+  background: #00aaff;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+}
+#chat {
+  background: #25344a;
+  padding: 15px;
+  min-height: 200px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Messages</h1>
+<div id="chat"></div>
+
+<input id="message" placeholder="Write a message">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+function sendMessage() {
+let msg = document.getElementById("message").value;
+if (!msg.trim()) return;
+
+let p = document.createElement("p");
+p.textContent = msg;
+document.getElementById("chat").appendChild(p);
+
+document.getElementById("message").value = "";
+}
+</script>
+
+</body>
+</html>
